@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Budget Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-5 rounded-lg shadow-lg w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center mb-4">💰 Budget Tracker</h1>
+
+    <!-- Budget -->
+    <label class="block font-semibold">Set Budget:</label>
+    <input id="budget" type="number" placeholder="Enter budget" class="border w-full p-2 mb-4">
+
+    <!-- Expense -->
+    <label class="block font-semibold">Expense Name:</label>
+    <input id="expenseName" type="text" placeholder="e.g. Coffee" class="border w-full p-2 mb-2">
+
+    <label class="block font-semibold">Expense Amount:</label>
+    <input id="expenseAmount" type="number" placeholder="e.g. 20" class="border w-full p-2 mb-4">
+
+    <button id="addBtn" class="bg-blue-500 text-white w-full p-2 rounded">Add Expense</button>
+
+    <!-- Display -->
+    <div class="mt-4">
+      <p><b>Budget:</b> <span id="showBudget">0</span></p>
+      <p><b>Total Spent:</b> <span id="showSpent">0</span></p>
+      <p><b>Remaining:</b> <span id="showRemaining">0</span></p>
+    </div>
+
+    <!-- Expense List -->
+    <ul id="expenseList" class="mt-4"></ul>
+  </div>
+
+<script>
+  let budget = 0;
+  let spent = 0;
+
+  // لما تكتب البودجت
+  document.getElementById("budget").oninput = function() {
+    budget = Number(this.value);
+    updateDisplay();
+  };
+
+  // لما تضغط على زرار إضافة مصروف
+  document.getElementById("addBtn").onclick = function() {
+    let name = document.getElementById("expenseName").value;
+    let amount = Number(document.getElementById("expenseAmount").value);
+
+    if (name && amount > 0) {
+      spent += amount;
+
+      let item = document.createElement("li");
+      item.textContent = name + " - " + amount + " EGP";
+      item.className = "bg-gray-200 p-2 rounded mb-2";
+      document.getElementById("expenseList").appendChild(item);
+
+      updateDisplay();
+    }
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+  };
+
+  // تحديث القيم المعروضة
+  function updateDisplay() {
+    document.getElementById("showBudget").textContent = budget;
+    document.getElementById("showSpent").textContent = spent;
+    document.getElementById("showRemaining").textContent = budget - spent;
+  }
+</script>
+
+</body>
+</html>
